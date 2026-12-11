@@ -43,3 +43,23 @@ setup() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"AKAUNTING_VERSION is not set"* ]]
 }
+
+@test "container update refuses to reset an installed OIDC module" {
+  create_fake_lifecycle_lib
+  mkdir -p "${TEST_APP_ROOT}/modules/Oidc"
+  AKAUNTING_VERSION=3.3.2 AKAUNTING_LIB="${TEST_LIFECYCLE_LIB}" \
+    run bash "${BATS_TEST_DIRNAME}/../.docker/php/shell/update-akaunting.sh"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"OIDC module"* ]]
+  [ ! -s "${TEST_LIFECYCLE_LOG}" ]
+}
+
+@test "container update refuses when only the OIDC Composer package remains" {
+  create_fake_lifecycle_lib
+  mkdir -p "${TEST_APP_ROOT}/vendor/librecodecoop/akaunting-oidc"
+  AKAUNTING_VERSION=3.3.2 AKAUNTING_LIB="${TEST_LIFECYCLE_LIB}" \
+    run bash "${BATS_TEST_DIRNAME}/../.docker/php/shell/update-akaunting.sh"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"OIDC module"* ]]
+  [ ! -s "${TEST_LIFECYCLE_LOG}" ]
+}

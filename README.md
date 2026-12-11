@@ -66,6 +66,16 @@ The update command checks out the selected Akaunting tag, applies the repository
 
 If the patch no longer applies to a new upstream release, the update stops instead of continuing with a partially patched installation.
 
+An existing [LibreCode OIDC module](https://github.com/LibreCodeCoop/akaunting-oidc)
+uses a Composer path package. The generic updater must not reset its
+application manifests or discard its vendor registration. It stops before
+checkout if the module source or installed package is present. Preserve the
+existing application manifests, lock, module, database, APP_KEY and local
+recovery. Stage the new core and the reviewed module together, validate
+Composer and migrations, then use a separately approved deployment and
+rollback procedure. See the module's installation guide. This guard does
+not automatically install or update OIDC.
+
 Use the `www-data` wrapper for one-off Artisan commands (do not invoke
 `php artisan` as root inside the PHP container):
 
