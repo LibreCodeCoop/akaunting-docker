@@ -1,17 +1,22 @@
 version: 2
 
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: docker-compose
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     cooldown:
       default-days: 7
 
   - package-ecosystem: docker
     directory: /.docker/php
-    schedule:
-      interval: daily
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     ignore:
       - dependency-name: php
       - dependency-name: node
@@ -20,14 +25,14 @@ updates:
 
   - package-ecosystem: docker
     directory: /.docker/nginx
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     cooldown:
       default-days: 7
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     cooldown:
       default-days: 7
